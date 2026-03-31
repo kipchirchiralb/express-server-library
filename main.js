@@ -28,7 +28,20 @@ server.get("/dashboard", (req, res) => {
     }
   });
 });
-server.get("/auh")
+
+server.get("/authors", (req, res) => {
+  dbConnection.query("SELECT * FROM authors", function (error, data) {
+    if (error) {
+      console.log(error);
+      res.status(500).send("Databaase error occured");
+    } else {
+      // res.json(data); // api
+      res.render("authors.ejs", { data });
+    }
+  });
+});
+
+
 server.get("/book", (req, res) => {
   const isbn = req.query.isbn;
   const user = req.query.user;
