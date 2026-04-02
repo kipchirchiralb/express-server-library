@@ -12,11 +12,44 @@ const dbConnection = mysql.createConnection({
 
 server.use(express.urlencoded({ extended: true })); /// decode url
 
-server.get("/home", (req, res) => {
-  res.send(
-    "Request for home recieved -- this is the response for home online -- ",
-  );
+//  routes -- endpoints -- urls -- api -- http://localhost:3003/ , http://localhost:3003/dashboard, http://localhost:3003/authors -- SERVER SIDE RENDERING -- EJS
+
+server.get("/", (req, res) => {
+  // root route -- http://localhost:3003/ -- home page/route
+  res.render("index.ejs");
 });
+
+server.get("/newauthor", (req, res) => {
+  // processs incoming data from the form -- req.body
+  res.render("newauthor.ejs");
+});
+
+server.post(
+  "/newauthor",
+  express.urlencoded({ extended: true }),
+  (req, res) => {
+    const { name, country } = req.body; // from request body -- form data
+
+    dbConnection.query(
+      `INSERT INTO authors(author_name,nationality) VALUES('${name}', '${country}')`,
+      (err) => {
+        if (err) {
+          console.log(err);
+          return res.status(500).send("Database error occured");
+        } else {
+          res.redirect("/authors");
+        }
+      },
+    );
+  },
+);
+
+//  Read on encoding in computers and url encoding
+
+server.get("/announcements", (req, res) => {
+  res.render("announcements.ejs");
+});
+
 server.get("/dashboard", (req, res) => {
   // get data from db
   dbConnection.query("SELECT * FROM borrowings", function (error, data) {
@@ -40,7 +73,6 @@ server.get("/authors", (req, res) => {
     }
   });
 });
-
 
 server.get("/book", (req, res) => {
   const isbn = req.query.isbn;

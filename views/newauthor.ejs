@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New author</title>
+  </head>
+  <body>
+    <h1>Add new Author</h1>
+
+    <form action="/newauthor" method="POST"> >
+      <!-- authore name and nationality inputs -->
+      <label for="authorName"> Author Name </label>
+      <input type="text" name="name" placeholder="Author Name" /> <br />
+
+      
+      <label for="authorNationality"> Author Nationality </label>
+      <input
+        type="text"
+        name="country"
+        placeholder="Author Nationality"
+      /> <br>
+      <button type="submit">Add Author</button>
+    </form>
+  </body>
+</html>
