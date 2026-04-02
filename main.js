@@ -45,6 +45,7 @@ server.post(
 );
 
 //  Read on encoding in computers and url encoding
+// implement /newstaff - wiht  a form and a page to see all staff members
 
 server.get("/announcements", (req, res) => {
   res.render("announcements.ejs");
